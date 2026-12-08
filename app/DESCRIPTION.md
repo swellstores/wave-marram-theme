@@ -18,6 +18,6 @@ It is minimal and airy, and it fits any kind of store: a pale fog-gray ground, l
 
 **Edit it in Wave.** Click any section or line of text to change it, and move, hide or add sections. Set fonts, type size, spacing, page width, buttons and cards for the whole store in the Theme tab. Or ask Wave's AI agent in plain words; when Marram has no section for what you want, it writes one in its style. Grids, categories, menus and the blog read your Swell data, so new products appear on their own.
 
-**Free.** Marram costs nothing to install, customize or publish.
+**Free and open source.** Marram costs nothing to install, customize or publish, and [its source is on GitHub](https://github.com/swellstores/wave-marram-theme) under the MIT license.
 
 **Good to know.** Marram reads your products, categories, menus, contact details and policies from Swell, so set those up first. Sections that need your words or picks (the statement, text columns and the product in focus) stay hidden until you fill them. There is no photo zoom, quick view, sticky add-to-cart bar or mega menu, and filters list options as text. Star ratings appear only with a reviews app installed.
