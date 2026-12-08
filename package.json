@@ -1,0 +1,9 @@
+{
+  "name": "wave-marram-theme",
+  "private": true,
+  "description": "Marram, a free theme for Swell storefronts: minimal and airy, with light type and room around every product.",
+  "license": "MIT",
+  "devDependencies": {
+    "@swell/wave-theme-core": "1.3.0"
+  }
+}

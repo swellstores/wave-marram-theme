@@ -5,7 +5,7 @@ Marram is a free storefront theme for **Wave**, the Swell storefront app with a 
 ![Marram on a desktop screen](assets/preview.png)
 
 - Listing copy (the Swell Theme Store page): [`DESCRIPTION.md`](DESCRIPTION.md)
-- The installable theme app: [`app/`](app)
+- The installable theme app: built into `app/` with `npm install` and `swell theme build`
 
 ## Using it
 
