@@ -14,7 +14,7 @@ export const schema = {
     { id: 'collections', type: 'collection_list', label: 'Store collections', max: 24, default: { from: 'top', limit: 5 } },
     { id: 'numbers', type: 'select', label: 'Numbers before the names', options: ['show', 'hide'], default: 'show' },
     { id: 'photos', type: 'select', label: 'Category photos', options: ['show', 'hide'], default: 'show' },
-    { id: 'page_list', type: 'select', label: 'The categories page\'s own list (its heading is the page\'s)', options: ['no', 'yes'], default: 'no' },
+    { id: 'page_list', type: 'select', label: 'The categories page\'s own list', help: 'Its heading is the page\'s.', options: ['no', 'yes'], default: 'no' },
   ],
 } as const;
 

@@ -18,9 +18,9 @@ export const schema = {
     { id: 'columns', type: 'select', label: 'Tiles per row on wide screens', options: ['3', '4', '2'], default: '3' },
     { id: 'frame', type: 'select', label: 'Photo framing', options: ['inset', 'edge'], default: 'inset' },
     { id: 'heading_place', type: 'select', label: 'Heading position', options: ['side', 'top'], default: 'top' },
-    { id: 'show_count', type: 'select', label: 'Product count (a page\'s own list)', options: ['show', 'hide'], default: 'show' },
-    { id: 'show_sort', type: 'select', label: 'Sort (a page\'s own list)', options: ['show', 'hide'], default: 'show' },
-    { id: 'show_filters', type: 'select', label: 'Filters (a page\'s own list)', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_count', type: 'select', label: 'Product count', help: 'Applies to a page\'s own list.', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_sort', type: 'select', label: 'Sort', help: 'Applies to a page\'s own list.', options: ['show', 'hide'], default: 'show' },
+    { id: 'show_filters', type: 'select', label: 'Filters', help: 'Applies to a page\'s own list.', options: ['show', 'hide'], default: 'show' },
     { id: 'tone', type: 'select', label: 'Background', options: ['page', 'raised'], default: 'page' },
   ],
 } as const;

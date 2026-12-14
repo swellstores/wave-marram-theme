@@ -8,13 +8,13 @@ export const schema = {
   label: 'Open hero',
   fields: [
     { id: 'kicker', type: 'text', label: 'Small line above the heading' },
-    { id: 'heading', type: 'textarea', label: 'Heading (blank: the store\'s name)' },
+    { id: 'heading', type: 'textarea', label: 'Heading', help: 'Leave empty to use the store\'s name.' },
     { id: 'line', type: 'textarea', label: 'Short line' },
     { id: 'link_label', type: 'text', label: 'Link label', default: 'Shop all' },
     { id: 'link_href', type: 'url', label: 'Link', default: '/products' },
     { id: 'image', type: 'image', label: 'Photo' },
     { id: 'image_place', type: 'select', label: 'Photo position', options: ['below', 'beside'], default: 'below' },
-    { id: 'photo_ratio', type: 'select', label: 'Photo shape (below)', options: ['16:7', '3:1'], default: '16:7' },
+    { id: 'photo_ratio', type: 'select', label: 'Photo shape', help: 'Applies to the photo below.', options: ['16:7', '3:1'], default: '16:7' },
     { id: 'rule', type: 'select', label: 'Hairline under the words', options: ['show', 'hide'], default: 'show' },
   ],
 } as const;

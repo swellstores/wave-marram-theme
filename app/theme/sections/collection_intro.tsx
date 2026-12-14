@@ -8,8 +8,8 @@ export const schema = {
   label: 'Collection intro',
   fields: [
     { id: 'collection', type: 'collection', label: 'Collection', default: 'current' },
-    { id: 'heading', type: 'text', label: 'Heading (when there is no collection)' },
-    { id: 'text', type: 'textarea', label: 'Text (when there is no collection)' },
+    { id: 'heading', type: 'text', label: 'Heading', help: 'Shown when the page has no collection.' },
+    { id: 'text', type: 'textarea', label: 'Text', help: 'Shown when the page has no collection.' },
     { id: 'show_children', type: 'select', label: 'Subcategory links', options: ['show', 'hide'], default: 'show' },
   ],
 } as const;

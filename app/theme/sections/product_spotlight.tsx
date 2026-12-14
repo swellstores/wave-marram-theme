@@ -11,7 +11,7 @@ export const schema = {
     { id: 'label', type: 'text', label: 'Small label' },
     { id: 'product', type: 'product', label: 'Product' },
     { id: 'photo_side', type: 'select', label: 'Photo side', options: ['left', 'right'], default: 'left' },
-    { id: 'quick_add', type: 'select', label: 'Add to cart button (products with nothing to choose)', options: ['show', 'hide'], default: 'show' },
+    { id: 'quick_add', type: 'select', label: 'Add to cart button', help: 'Shown for products with nothing to choose.', options: ['show', 'hide'], default: 'show' },
   ],
 } as const;
 
