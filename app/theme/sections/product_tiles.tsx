@@ -119,7 +119,7 @@ export default function ProductTiles(p: Props) {
               </span>
               <span style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '2px 16px', marginTop: 16 }}>
                 {sub ? <h3 className="mr-name">{item.name}</h3> : <h2 className="mr-name">{item.name}</h2>}
-                <span style={{ flex: 'none', fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)', fontVariantNumeric: 'tabular-nums' }}>
+                <span style={{ fontSize: 'var(--uk-text-sm)', color: 'var(--uk-color-text-muted)', fontVariantNumeric: 'tabular-nums' }}>
                   {hidden ? null : <Price price={item.price} compare={item.compare_at} labels={{ was: t('product.was'), now: t('product.now') }} />}
                 </span>
               </span>

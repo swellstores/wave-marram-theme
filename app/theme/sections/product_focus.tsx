@@ -73,6 +73,7 @@ export const styles = `
 & .mr-side .uk-product-rows .uk-disclosure > summary { font-size: var(--uk-text-sm); font-weight: 400; }
 & .mr-side .uk-product-rows .uk-disclosure > summary .uk-icon { width: 14px; height: 14px; }
 & .mr-side .uk-product-rows .uk-disclosure > p { font-size: var(--uk-text-sm); }
+@media (min-width: 901px) { & .mr-thumbs { max-height: calc(100vh - var(--uk-header-sticky, 0px) - 2 * var(--uk-space-5)); margin: -4px; padding: 4px; overflow-y: auto; scrollbar-width: thin; } }
 @media (max-width: 900px) {
   & .mr-focus { grid-template-columns: minmax(0, 1fr); }
   & .mr-focus > .mr-stage { order: -1; }

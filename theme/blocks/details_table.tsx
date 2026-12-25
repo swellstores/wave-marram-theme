@@ -15,7 +15,7 @@ export default function DetailsTable({ t, section }: Props) {
     <div>
       {t('product_info.details') ? <h2 style={{ margin: '0 0 var(--uk-space-2)', fontFamily: 'var(--uk-font-body)', fontSize: 'var(--uk-text-sm)', fontWeight: 500, color: 'var(--uk-color-heading)' }}>{t('product_info.details')}</h2> : null}
       <dl className="mr-facts">
-        {facts.map((a) => [<dt key={`${a.id}-n`}>{a.name}</dt>, <dd key={`${a.id}-v`}>{a.values.join(', ')}</dd>])}
+        {facts.map((a) => [<dt key={`${a.id}-n`}>{a.name}</dt>, <dd key={`${a.id}-v`}><bdi>{a.values.join(', ')}</bdi></dd>])}
       </dl>
     </div>
   );

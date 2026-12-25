@@ -22,7 +22,7 @@ export const schema = {
 export const styles = `
 & .mr-hero-words { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--uk-space-6) clamp(32px, 8vw, 140px); align-items: end; }
 & .mr-hero-words h1 { font-size: clamp(44px, 7.4vw, 112px); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
-& .mr-hero-link:hover svg { translate: 4px 0; }
+& .mr-hero-link:hover svg { translate: calc(4px * var(--uk-dir, 1)) 0; }
 & .mr-hero-link svg { transition: translate .25s ease; }
 @media (max-width: 900px) {
   & .mr-hero-words { grid-template-columns: minmax(0, 1fr); align-items: start; }

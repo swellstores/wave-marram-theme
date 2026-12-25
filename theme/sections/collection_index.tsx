@@ -20,10 +20,11 @@ export const schema = {
 
 export const styles = `
 & .mr-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(18px, 2.6vw, 30px) 0; border-bottom: 1px solid var(--uk-color-line); color: inherit; text-decoration: none; }
-& .mr-row:hover .mr-row-name, & .mr-row:focus-visible .mr-row-name { translate: 10px 0; }
-& .mr-row-name { transition: translate .35s ease; }
+& .mr-row:hover .mr-row-name, & .mr-row:focus-visible .mr-row-name { translate: calc(10px * var(--uk-dir, 1)) 0; }
+& .mr-row-name { font-family: var(--uk-font-heading); font-size: clamp(26px, 4vw, 52px); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; color: var(--uk-color-heading); overflow-wrap: anywhere; transition: translate .35s ease; }
+& .mr-row-photo { display: block; width: clamp(72px, 9vw, 120px); aspect-ratio: 4 / 3; }
 & .mr-row:hover .mr-row-arrow { color: var(--uk-color-ink); }
-@media (max-width: 600px) { & .mr-row-photo { display: none; } }
+@media (max-width: 600px) { & .mr-row { grid-template-columns: auto minmax(0, 1fr) auto; } & .mr-row-photo, & .mr-row-none { display: none; } }
 `;
 
 type Props = {
@@ -51,10 +52,10 @@ export default function CollectionIndex(p: Props) {
               <li key={c.url}>
                 <a className="mr-row" href={c.url}>
                   <span aria-hidden="true" style={{ minWidth: '2.2em', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', fontVariantNumeric: 'tabular-nums', visibility: p.numbers === 'hide' ? 'hidden' : undefined }}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className="mr-row-name" style={{ fontFamily: 'var(--uk-font-heading)', fontWeight: 300, fontSize: 'clamp(26px, 4vw, 52px)', lineHeight: 1.1, letterSpacing: '-.02em', color: 'var(--uk-color-heading)' }}>{c.name}</span>
+                  <span className="mr-row-name">{c.name}</span>
                   {p.photos !== 'hide' && c.image ? (
-                    <span className="mr-row-photo uk-media" style={{ display: 'block', width: 'clamp(72px, 9vw, 120px)', aspectRatio: '4 / 3' }}><Image image={c.image} alt="" sizes="120px" /></span>
-                  ) : <span />}
+                    <span className="mr-row-photo uk-media"><Image image={c.image} alt="" sizes="120px" /></span>
+                  ) : <span className="mr-row-none" />}
                   <span className="mr-row-arrow" style={{ display: 'inline-grid', color: 'var(--uk-color-text-subtle)' }}><Icon name="arrow" size={20} /></span>
                 </a>
               </li>
