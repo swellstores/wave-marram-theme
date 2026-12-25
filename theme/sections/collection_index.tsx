@@ -20,11 +20,12 @@ export const schema = {
 
 export const styles = `
 & .mr-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(18px, 2.6vw, 30px) 0; border-bottom: 1px solid var(--uk-color-line); color: inherit; text-decoration: none; }
+& .mr-row--plain { grid-template-columns: minmax(0, 1fr) auto auto; }
 & .mr-row:hover .mr-row-name, & .mr-row:focus-visible .mr-row-name { translate: calc(10px * var(--uk-dir, 1)) 0; }
 & .mr-row-name { font-family: var(--uk-font-heading); font-size: clamp(26px, 4vw, 52px); font-weight: 300; line-height: 1.1; letter-spacing: -.02em; color: var(--uk-color-heading); overflow-wrap: anywhere; transition: translate .35s ease; }
 & .mr-row-photo { display: block; width: clamp(72px, 9vw, 120px); aspect-ratio: 4 / 3; }
 & .mr-row:hover .mr-row-arrow { color: var(--uk-color-ink); }
-@media (max-width: 600px) { & .mr-row { grid-template-columns: auto minmax(0, 1fr) auto; } & .mr-row-photo, & .mr-row-none { display: none; } }
+@media (max-width: 600px) { & .mr-row { grid-template-columns: auto minmax(0, 1fr) auto; } & .mr-row--plain { grid-template-columns: minmax(0, 1fr) auto; } & .mr-row-photo, & .mr-row-none { display: none; } }
 `;
 
 type Props = {
@@ -36,13 +37,14 @@ export default function CollectionIndex(p: Props) {
   const { t } = p;
   const rows = (Array.isArray(p.collections) ? p.collections : []).filter((c) => c && typeof c.url === 'string' && c.name);
   const pageList = p.page_list === 'yes';
+  const numbers = p.numbers !== 'hide';
   if (!rows.length && !(pageList && t('collection.no_categories'))) return null;
   return (
     <section style={{ padding: 'var(--uk-section-md) 0' }}>
       <Container>
         {p.heading || p.link_label ? (
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: '8px 24px', paddingBottom: 'var(--uk-space-4)', borderBottom: '1px solid var(--uk-color-line-strong)' }}>
-            {p.heading && pageList ? <h1 className="uk-heading uk-heading--xl" style={{ margin: 0 }}>{p.heading}</h1> : p.heading ? <h2 className="uk-heading uk-heading--sm" style={{ margin: 0 }}>{p.heading}</h2> : <span />}
+            {p.heading && pageList ? <h1 className="uk-heading uk-heading--xl" style={{ margin: 0, minWidth: 0, overflowWrap: 'anywhere' }}>{p.heading}</h1> : p.heading ? <h2 className="uk-heading uk-heading--sm" style={{ margin: 0, minWidth: 0, overflowWrap: 'anywhere' }}>{p.heading}</h2> : <span />}
             {p.link_label && p.link_href ? <a className="uk-link" href={p.link_href} style={{ fontSize: 'var(--uk-text-sm)' }}>{p.link_label}</a> : null}
           </div>
         ) : null}
@@ -50,8 +52,8 @@ export default function CollectionIndex(p: Props) {
           <ol style={{ margin: 0, padding: 0, listStyle: 'none' }}>
             {rows.map((c, i) => (
               <li key={c.url}>
-                <a className="mr-row" href={c.url}>
-                  <span aria-hidden="true" style={{ minWidth: '2.2em', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', fontVariantNumeric: 'tabular-nums', visibility: p.numbers === 'hide' ? 'hidden' : undefined }}>{String(i + 1).padStart(2, '0')}</span>
+                <a className={numbers ? 'mr-row' : 'mr-row mr-row--plain'} href={c.url}>
+                  {numbers ? <span aria-hidden="true" style={{ minWidth: '2.2em', fontSize: 'var(--uk-text-xs)', color: 'var(--uk-color-text-subtle)', fontVariantNumeric: 'tabular-nums' }}>{String(i + 1).padStart(2, '0')}</span> : null}
                   <span className="mr-row-name">{c.name}</span>
                   {p.photos !== 'hide' && c.image ? (
                     <span className="mr-row-photo uk-media"><Image image={c.image} alt="" sizes="120px" /></span>

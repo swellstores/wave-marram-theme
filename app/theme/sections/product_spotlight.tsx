@@ -17,13 +17,14 @@ export const schema = {
 
 export const styles = `
 & .mr-spot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--uk-space-7) clamp(32px, 7vw, 112px); align-items: end; }
+& .mr-spot--right { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
 & .mr-spot--right > :first-child { order: 2; }
 & .mr-spot-more:hover svg { translate: calc(4px * var(--uk-dir, 1)) 0; }
 & .mr-spot-more svg { transition: translate .25s ease; }
 & .uk-card-rating { gap: 8px; margin: var(--uk-space-3) 0 0; line-height: inherit; }
 & .uk-card-rating .uk-stars svg { width: 11px; height: 11px; }
 @media (max-width: 900px) {
-  & .mr-spot { grid-template-columns: minmax(0, 1fr); }
+  & .mr-spot, & .mr-spot--right { grid-template-columns: minmax(0, 1fr); }
   & .mr-spot--right > :first-child { order: 0; }
 }
 `;

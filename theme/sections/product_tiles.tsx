@@ -35,6 +35,7 @@ export const styles = `
 & .mr-head-side { position: sticky; top: calc(var(--uk-header-sticky, 0px) + var(--uk-space-5)); align-self: start; }
 & .mr-card:hover .mr-alt, & .mr-card:focus-visible .mr-alt { opacity: 1; }
 & .mr-card:hover .mr-tile { background: var(--uk-color-muted-bg); }
+& .mr-tiles--raised .mr-card:hover .mr-tile { background: color-mix(in srgb, var(--uk-color-surface) 55%, var(--uk-color-muted-bg)); }
 & .mr-card:focus-visible { outline: 1px solid var(--uk-color-ink); outline-offset: 6px; }
 & .mr-dots { display: flex; gap: 6px; margin: 10px 0 0; }
 & .mr-dots .uk-swatch { width: 10px; height: 10px; }
@@ -103,7 +104,7 @@ export default function ProductTiles(p: Props) {
     </div>
   ) : null;
   const grid = items.length ? (
-    <ul className={`mr-tiles mr-tiles--${cols}`} style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: 'clamp(40px, 5vw, 72px) clamp(14px, 2.4vw, 32px)', margin: 0, padding: 0, listStyle: 'none' }}>
+    <ul className={`mr-tiles mr-tiles--${cols}${p.tone === 'raised' ? ' mr-tiles--raised' : ''}`} style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gap: 'clamp(40px, 5vw, 72px) clamp(14px, 2.4vw, 32px)', margin: 0, padding: 0, listStyle: 'none' }}>
       {items.map((item, i) => {
         const alt = second && item.image ? (item.images ?? []).find((x) => x && x.url && x.url !== item.image?.url) : undefined;
         const sold = !!item.price && !item.available;

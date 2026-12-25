@@ -50,6 +50,10 @@ export const schema = {
 // The column's blocks in this theme's look: the core blocks' own inline sizes give way to the spare type (small body
 // type, light headings), and the buy box's parts sit closer together than the column's other blocks, as one form did.
 export const styles = `
+& .no-item{padding:var(--uk-section-sm) 0}
+& .no-item:not(:has([data-block]>*)){display:none}
+& .no-item [data-block]:empty{display:none}
+& .no-item .uk-container>div{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--uk-space-4);max-width:640px}
 & .mr-focus { display: grid; grid-template-columns: 72px minmax(0, 7fr) minmax(0, 4fr); gap: var(--uk-space-6) clamp(20px, 3.4vw, 56px); align-items: start; }
 & .mr-thumbs { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; position: sticky; top: calc(var(--uk-header-sticky, 0px) + var(--uk-space-5)); }
 & .mr-thumbs a { display: block; aspect-ratio: 1 / 1; background: var(--uk-color-surface); outline: 1px solid transparent; outline-offset: 3px; transition: outline-color .2s ease; }
@@ -92,7 +96,8 @@ type Props = {
 export default function ProductFocus(p: Props) {
   const { t } = p;
   const item = p.product && typeof p.product === 'object' ? p.product : null;
-  if (!item) return <>{p.blocks}</>;
+  // no product (none chosen, or a deleted one): the blocks that need none, within the page's width
+  if (!item) return p.blocks ? <section className="no-item"><Container><div>{p.blocks}</div></Container></section> : null;
   const own = p.site?.page.kind === 'product' && item.url === p.site.page.path;
   const lead = item.selected?.image ?? item.image;
   const photos = (Array.isArray(item.images) ? item.images : []).filter((x) => x && x.url);

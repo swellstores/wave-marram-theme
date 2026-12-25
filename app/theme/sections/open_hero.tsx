@@ -34,12 +34,12 @@ export const styles = `
 type Props = {
   site?: SiteInfo;
   kicker?: string; heading?: string; line?: string; link_label?: string; link_href?: string;
-  image?: { url: string; alt?: string; width?: number; height?: number }; image_place?: string; photo_ratio?: string; rule?: string;
+  image?: { url: string; alt?: string; width?: number; height?: number; focal?: { x: number; y: number } }; image_place?: string; photo_ratio?: string; rule?: string;
 };
 
 export default function OpenHero(p: Props) {
   const heading = (p.heading ?? '').trim() || p.site?.store.name || '';
-  const photo = p.image && p.image.url ? { url: p.image.url, alt: p.image.alt ?? '', width: p.image.width, height: p.image.height } : null;
+  const photo = p.image && p.image.url ? { url: p.image.url, alt: p.image.alt ?? '', width: p.image.width, height: p.image.height, focal: p.image.focal } : null;
   const beside = !!photo && p.image_place === 'beside';
   const words = (
     <div className="mr-hero-words" style={{ gridTemplateColumns: beside ? 'minmax(0, 1fr)' : undefined, alignItems: beside ? 'start' : undefined }}>
